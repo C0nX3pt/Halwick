@@ -26,7 +26,8 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE",
         "android.permission.RECORD_AUDIO"
-      ]
+      ],
+      "permissions": []
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -54,6 +55,11 @@
           "androidPermissions": []
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "00babf2b-256a-4633-b230-1710db0fa8d5"
+      }
+    }
   }
 }
