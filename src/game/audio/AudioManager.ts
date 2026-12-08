@@ -1,4 +1,4 @@
-import { AudioContext, type GainNode } from 'react-native-audio-api';
+import type { AudioContext, GainNode } from 'react-native-audio-api';
 import type { SfxName } from '@/game/core/types';
 
 type OscillatorType = 'sine' | 'square' | 'sawtooth' | 'triangle';
@@ -38,7 +38,9 @@ export class AudioManager {
   unlock() {
     if (!this.ctx) {
       try {
-        this.ctx = new AudioContext();
+        // Loaded lazily: Expo Go lacks this native module and importing it eagerly crashes the app at startup.
+        const { AudioContext: Ctx } = require('react-native-audio-api') as typeof import('react-native-audio-api');
+        this.ctx = new Ctx();
       } catch {
         return;
       }
